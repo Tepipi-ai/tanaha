@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<title>たなは</title>
+<style>
+body {
+  margin: 0;
+  height: 100dvh;
+  background: #101015;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dot {
+  width: 180px;
+  cursor: pointer;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+</style>
+</head>
+<body>
+
+<a href="shortcuts://run-shortcut?name=Call%20Dot">
+<svg class="dot" viewBox="0 0 200 200">
+  <g fill="#eeeef8">
+    <circle cx="100" cy="55" r="42"/>
+    <circle cx="55" cy="85" r="40"/>
+    <circle cx="145" cy="85" r="40"/>
+    <circle cx="65" cy="135" r="40"/>
+    <circle cx="135" cy="135" r="40"/>
+    <circle cx="100" cy="110" r="55"/>
+  </g>
+  <ellipse cx="85" cy="90" rx="6" ry="10" fill="#222"/>
+  <ellipse cx="115" cy="90" rx="6" ry="10" fill="#222"/>
+</svg>
+</a>
+
+</body>
+</html>
