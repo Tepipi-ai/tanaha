@@ -175,10 +175,42 @@ body {
 </a>
 
 <script>
+
 const tanaha = document.getElementById("tanaha");
 const cloudMotion = document.getElementById("cloudMotion");
 
-tanaha.addEventListener("click", () => {
+let longPressTimer;
+let longPressTriggered = false;
+
+tanaha.addEventListener("pointerdown", () => {
+  longPressTriggered = false;
+
+  longPressTimer = setTimeout(() => {
+    tanaha.classList.toggle("talking");
+    longPressTriggered = true;
+  }, 550);
+});
+
+function cancelLongPress() {
+  clearTimeout(longPressTimer);
+}
+
+tanaha.addEventListener("pointerup", cancelLongPress);
+tanaha.addEventListener("pointerleave", cancelLongPress);
+tanaha.addEventListener("pointercancel", cancelLongPress);
+
+tanaha.addEventListener("contextmenu", event => {
+  event.preventDefault();
+});
+
+tanaha.addEventListener("click", event => {
+  if (longPressTriggered) {
+    event.preventDefault();
+    event.stopPropagation();
+    longPressTriggered = false;
+    return;
+  }
+
   tanaha.classList.remove("tapped");
   void tanaha.getBoundingClientRect();
   tanaha.classList.add("tapped");
@@ -198,6 +230,7 @@ function randomDrift() {
 }
 
 setTimeout(randomDrift, 2500);
+
 </script>
 
 </body>
