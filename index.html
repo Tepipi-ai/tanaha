@@ -1,25 +1,216 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>たなは</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: #101015;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.dot {
+  width: 190px;
+  cursor: pointer;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+  animation: float 5.6s ease-in-out infinite;
+}
+
+.cloud-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloud-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+/* ゆったりした浮遊 */
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, -15px) rotate(-2deg);
+  }
+  55% {
+    transform: translate(4px, -22px) rotate(1.5deg);
+  }
+  80% {
+    transform: translate(6px, -8px) rotate(2deg);
+  }
+}
+
+/* 待機中の小さな呼吸 */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018, 0.995);
+  }
+}
+
+/* 会話中の大きな呼吸 */
+.dot.talking .cloud-shape {
+  animation: breathe-talk 2.8s ease-in-out infinite;
+}
+
+@keyframes breathe-talk {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07, 0.97);
+  }
+}
+
+/* まばたき */
+@keyframes blink {
+  0%, 93%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+/* 不規則な漂い */
+.cloud-motion.drift {
+  animation: drift 1.5s ease-in-out;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate(9px, -8px) rotate(3deg);
+  }
+  70% {
+    transform: translate(-7px, -13px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* タップ時の反応 */
+.dot.tapped {
+  animation: bounce 0.65s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.86, 0.93);
+  }
+  65% {
+    transform: scale(1.09, 0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .cloud-shape, .eyes, .cloud-motion {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a id="callLink" href="shortcuts://run-shortcut?name=Call%20Dot">
+<svg class="dot" id="tanaha" viewBox="0 0 200 200">
+
+  <g class="cloud-motion" id="cloudMotion">
+
+    <g class="cloud-shape" fill="#eeeef8">
+      <circle cx="100" cy="55" r="42"/>
+      <circle cx="55" cy="85" r="40"/>
+      <circle cx="145" cy="85" r="40"/>
+      <circle cx="65" cy="135" r="40"/>
+      <circle cx="135" cy="135" r="40"/>
+      <circle cx="100" cy="110" r="55"/>
+    </g>
+
+    <g class="eyes">
+      <ellipse cx="85" cy="90" rx="6" ry="10" fill="#222"/>
+      <ellipse cx="115" cy="90" rx="6" ry="10" fill="#222"/>
+    </g>
+
+  </g>
+</svg>
+</a>
+
 <script>
 const tanaha = document.getElementById("tanaha");
 const cloudMotion = document.getElementById("cloudMotion");
+const callLink = document.getElementById("callLink");
 
 let longPressTimer;
 let longPressTriggered = false;
 
-// 保存された会話モードを復元
+// 保存されたモードを復元
 function restoreMode() {
-  tanaha.classList.toggle(
-    "talking",
-    localStorage.getItem("tanahaMode") === "talking"
-  );
+  try {
+    tanaha.classList.toggle(
+      "talking",
+      localStorage.getItem("tanahaMode") === "talking"
+    );
+  } catch (error) {
+    // 保存機能が利用できない場合も動作を継続
+  }
 }
 
+// モードを変更して保存
 function setMode(talking) {
   tanaha.classList.toggle("talking", talking);
-  localStorage.setItem(
-    "tanahaMode",
-    talking ? "talking" : "idle"
-  );
+
+  try {
+    localStorage.setItem(
+      "tanahaMode",
+      talking ? "talking" : "idle"
+    );
+  } catch (error) {
+    // 保存機能が利用できない場合も動作を継続
+  }
 }
 
 restoreMode();
@@ -30,9 +221,10 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) restoreMode();
 });
 
-// 長押しによるモード切替
-tanaha.addEventListener("pointerdown", () => {
+// 長押しでモード切替
+callLink.addEventListener("pointerdown", () => {
   longPressTriggered = false;
+  clearTimeout(longPressTimer);
 
   longPressTimer = setTimeout(() => {
     setMode(!tanaha.classList.contains("talking"));
@@ -44,16 +236,16 @@ function cancelLongPress() {
   clearTimeout(longPressTimer);
 }
 
-tanaha.addEventListener("pointerup", cancelLongPress);
-tanaha.addEventListener("pointerleave", cancelLongPress);
-tanaha.addEventListener("pointercancel", cancelLongPress);
+callLink.addEventListener("pointerup", cancelLongPress);
+callLink.addEventListener("pointerleave", cancelLongPress);
+callLink.addEventListener("pointercancel", cancelLongPress);
 
-tanaha.addEventListener("contextmenu", event => {
+callLink.addEventListener("contextmenu", event => {
   event.preventDefault();
 });
 
-// 通話開始時に会話モードへ
-tanaha.addEventListener("click", event => {
+// タップで通話開始と会話モードへの切替
+callLink.addEventListener("click", event => {
   if (longPressTriggered) {
     event.preventDefault();
     event.stopPropagation();
@@ -66,6 +258,13 @@ tanaha.addEventListener("click", event => {
   tanaha.classList.remove("tapped");
   void tanaha.getBoundingClientRect();
   tanaha.classList.add("tapped");
+});
+
+// タップ反応終了後に通常の浮遊へ戻る
+tanaha.addEventListener("animationend", event => {
+  if (event.animationName === "bounce") {
+    tanaha.classList.remove("tapped");
+  }
 });
 
 // 不規則な浮遊
@@ -84,3 +283,6 @@ function randomDrift() {
 
 setTimeout(randomDrift, 2500);
 </script>
+
+</body>
+</html>
