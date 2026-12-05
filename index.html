@@ -36,7 +36,22 @@ body {
   transform-origin: center;
 }
 
-.cloud-shape {
+.cloud-shape 
+  
+/* 会話中の大きな呼吸 */
+.dot.talking .cloud-shape {
+  animation: breathe-talk 2.8s ease-in-out infinite;
+}
+
+@keyframes breathe-talk {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07, 0.97);
+  }
+}
+{
   transform-box: fill-box;
   transform-origin: center;
   animation: breathe 4s ease-in-out infinite;
