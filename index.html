@@ -2,36 +2,90 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<link rel="apple-touch-icon" href="./icon.png">
 <meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon.png">
 <title>たなは</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  height: 100vh;
   height: 100dvh;
   background: #101015;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
+
 .dot {
-  width: 180px;
+  width: 190px;
   cursor: pointer;
+  overflow: visible;
   animation: float 4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.cloud-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+.dot.tapped {
+  animation: bounce 0.65s ease-out;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035, 0.98); }
+}
+
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+  97% { transform: scaleY(1); }
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.88, 0.92); }
+  65% { transform: scale(1.08, 0.96); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .cloud-shape, .eyes {
+    animation: none;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <a href="shortcuts://run-shortcut?name=Call%20Dot">
-<svg class="dot" viewBox="0 0 200 200">
-  <g fill="#eeeef8">
+<svg class="dot" id="tanaha" viewBox="0 0 200 200">
+
+  <g class="cloud-shape" fill="#eeeef8">
     <circle cx="100" cy="55" r="42"/>
     <circle cx="55" cy="85" r="40"/>
     <circle cx="145" cy="85" r="40"/>
@@ -39,10 +93,24 @@ body {
     <circle cx="135" cy="135" r="40"/>
     <circle cx="100" cy="110" r="55"/>
   </g>
-  <ellipse cx="85" cy="90" rx="6" ry="10" fill="#222"/>
-  <ellipse cx="115" cy="90" rx="6" ry="10" fill="#222"/>
+
+  <g class="eyes">
+    <ellipse cx="85" cy="90" rx="6" ry="10" fill="#222"/>
+    <ellipse cx="115" cy="90" rx="6" ry="10" fill="#222"/>
+  </g>
+
 </svg>
 </a>
+
+<script>
+const tanaha = document.getElementById("tanaha");
+
+tanaha.addEventListener("click", () => {
+  tanaha.classList.remove("tapped");
+  void tanaha.getBoundingClientRect();
+  tanaha.classList.add("tapped");
+});
+</script>
 
 </body>
 </html>
