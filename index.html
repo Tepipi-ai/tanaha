@@ -45,6 +45,7 @@ body {
   transform-box: fill-box;
   transform-origin: center;
   animation: breathe 4s ease-in-out infinite;
+  transition: fill 1.2s ease-in-out;
 }
 
 .eyes {
@@ -82,6 +83,7 @@ body {
 /* 会話中の大きな呼吸 */
 .dot.talking .cloud-shape {
   animation: breathe-talk 2.8s ease-in-out infinite;
+  fill: #f5dce8;
 }
 
 @keyframes breathe-talk {
@@ -89,7 +91,7 @@ body {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.20, 0.85);
+    transform: scale(1.12, 0.94);
   }
 }
 
