@@ -239,15 +239,18 @@ function setMode(talking) {
 
 restoreMode();
 
-window.addEventListener("pageshow", restoreMode);
+// 新規起動時は必ず待機モード
+setMode(false);
 
+// アプリから戻ったときは会話状態を維持
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) restoreMode();
   updateWakeLock();
 });
 
-window.addEventListener("pageshow", updateWakeLock);
-updateWakeLock();
+// 画面復帰時に消灯防止を再取得
+window.addEventListener("pageshow", () => {
+  updateWakeLock();
+});
 
 // 長押しでモード切替
 callLink.addEventListener("pointerdown", () => {
