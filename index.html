@@ -177,26 +177,31 @@ body:has(.dot.talking) .guide {
   animation: bounce 0.65s ease-out;
 }
 
+
 @keyframes bounce {
   0% {
     transform: translateY(0) scale(1);
   }
-  20% {
-    transform: translateY(5px) scale(1.12, 0.86);
+  15% {
+    transform: translateY(8px) scale(1.16, 0.82);
   }
-  45% {
-    transform: translateY(-35px) scale(0.94, 1.10);
+  40% {
+    transform: translateY(-60px) scale(0.92, 1.14);
   }
-  70% {
-    transform: translateY(0) scale(1.08, 0.94);
+  62% {
+    transform: translateY(0) scale(1.13, 0.88);
   }
-  85% {
-    transform: translateY(-8px) scale(0.98, 1.02);
+  78% {
+    transform: translateY(-22px) scale(0.97, 1.06);
+  }
+  90% {
+    transform: translateY(0) scale(1.04, 0.97);
   }
   100% {
     transform: translateY(0) scale(1);
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .dot, .cloud-shape, .eyes, .cloud-motion {
