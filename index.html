@@ -98,8 +98,9 @@ body {
 }
 
 /* 会話中の大きな呼吸 */
+/* 会話中の自然な呼吸 */
 .dot.talking .cloud-shape {
-  animation: breathe-talk 2.8s ease-in-out infinite;
+  animation: breathe-talk 13s ease-in-out infinite;
   fill: #f5dce8;
 }
 
@@ -107,8 +108,26 @@ body {
   0%, 100% {
     transform: scale(1);
   }
-  50% {
-    transform: scale(1.12, 0.94);
+  11% {
+    transform: scale(1.10, 0.95);
+  }
+  23% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.06, 0.97);
+  }
+  38% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.14, 0.93);
+  }
+  72% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(1.09, 0.96);
   }
 }
 
