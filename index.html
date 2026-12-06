@@ -54,8 +54,10 @@ body {
   width: 100%;
   text-align: center;
   color: rgba(255, 255, 255, 0.65);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   pointer-events: none;
   transition: color 1.2s ease;
 }
@@ -239,9 +241,9 @@ function restoreMode() {
 // モードを変更して保存
 function setMode(talking) {
   tanaha.classList.toggle("talking", talking);
-  guide.textContent = talking
-  ? "長押しで待機に戻る"
-  : "タップして話しかける";
+guide.textContent = talking
+  ? "Hold to return"
+  : "Tap to talk";
     updateWakeLock();
 
   try {
