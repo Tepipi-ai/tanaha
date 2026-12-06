@@ -47,7 +47,19 @@ body {
   animation: breathe 4s ease-in-out infinite;
   transition: fill 1.2s ease-in-out;
 }
-
+.guide {
+  position: fixed;
+  bottom: 12%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transition: color 1.2s ease;
+}
+  
 .eyes {
   transform-box: fill-box;
   transform-origin: center;
@@ -187,7 +199,7 @@ body {
 const tanaha = document.getElementById("tanaha");
 const cloudMotion = document.getElementById("cloudMotion");
 const callLink = document.getElementById("callLink");
-
+const guide = document.getElementById("guide");
 let longPressTimer;
 let longPressTriggered = false;
   // 会話中の画面消灯を防止
@@ -227,6 +239,9 @@ function restoreMode() {
 // モードを変更して保存
 function setMode(talking) {
   tanaha.classList.toggle("talking", talking);
+  guide.textContent = talking
+  ? "長押しで待機に戻る"
+  : "タップして話しかける";
     updateWakeLock();
 
   try {
