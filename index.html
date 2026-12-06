@@ -237,6 +237,7 @@ const guide = document.getElementById("guide");
 
 let longPressTimer;
 let longPressTriggered = false;
+  let wasHidden = false;
 
 // 会話中の画面消灯を防止
 let wakeLock = null;
@@ -298,9 +299,25 @@ restoreMode();
 setMode(false);
 
 // アプリから戻ったときは会話状態を維持
+
 document.addEventListener("visibilitychange", () => {
   updateWakeLock();
+
+  if (document.hidden) {
+    wasHidden = true;
+    return;
+  }
+
+  if (wasHidden) {
+    wasHidden = false;
+
+    // おかえりの弾み演出
+    tanaha.classList.remove("tapped");
+    void tanaha.getBoundingClientRect();
+    tanaha.classList.add("tapped");
+  }
 });
+
 
 // 画面復帰時に消灯防止を再取得
 window.addEventListener("pageshow", () => {
