@@ -280,7 +280,11 @@ callLink.addEventListener("click", event => {
     longPressTriggered = false;
     return;
   }
-
+  // すでに会話中なら再起動しない
+  if (tanaha.classList.contains("talking")) {
+    event.preventDefault();
+    return;
+  }
   setMode(true);
 
   tanaha.classList.remove("tapped");
