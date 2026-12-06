@@ -188,6 +188,27 @@ const callLink = document.getElementById("callLink");
 
 let longPressTimer;
 let longPressTriggered = false;
+  // 会話中の画面消灯を防止
+let wakeLock = null;
+
+async function updateWakeLock() {
+  try {
+    if (
+      tanaha.classList.contains("talking") &&
+      !document.hidden &&
+      "wakeLock" in navigator
+    ) {
+      if (!wakeLock || wakeLock.released) {
+        wakeLock = await navigator.wakeLock.request("screen");
+      }
+    } else if (wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch (error) {
+    console.log("Wake Lock:", error);
+  }
+}
 
 // 保存されたモードを復元
 function restoreMode() {
@@ -204,6 +225,7 @@ function restoreMode() {
 // モードを変更して保存
 function setMode(talking) {
   tanaha.classList.toggle("talking", talking);
+    updateWakeLock();
 
   try {
     localStorage.setItem(
@@ -221,7 +243,11 @@ window.addEventListener("pageshow", restoreMode);
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) restoreMode();
+  updateWakeLock();
 });
+
+window.addEventListener("pageshow", updateWakeLock);
+updateWakeLock();
 
 // 長押しでモード切替
 callLink.addEventListener("pointerdown", () => {
